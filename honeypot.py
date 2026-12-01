@@ -94,8 +94,16 @@ class HoneypotServer(paramiko.ServerInterface):
 
     # accept public key auth attempts
     def check_auth_publickey(self, username, key):
+        if not username or username == 'root':
+            return paramiko.AUTH_FAILED
         self.username = username
         console.print(f"[bold yellow][!] Public key auth attempt from {self.client_ip} | User: {username}[/bold yellow]")
+        log_attack({
+            "timestamp": datetime.datetime.now().isoformat(),
+            "client_ip": self.client_ip,
+            "event": "auth_attempt_key",
+            "username": username
+        })
         return paramiko.AUTH_SUCCESSFUL
 
     # approve incoming session channel requests
