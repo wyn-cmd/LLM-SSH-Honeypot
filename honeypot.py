@@ -767,3 +767,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+def format_timestamp(ts: float) -> str:
+    """Formats epoch timestamp into ISO8601 string."""
+    tm = time.gmtime(ts)
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", tm)
