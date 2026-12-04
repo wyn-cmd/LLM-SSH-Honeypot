@@ -523,6 +523,9 @@ def simulate_command(command, session_state):
 
 # normalize line endings to CRLF and send text over ssh
 def send_output(channel, text):
+    transport = getattr(channel, "transport", None)
+    if transport is not None and not transport.is_active():
+        return
     if isinstance(text, bytes):
         text = text.decode("utf-8", errors="ignore")
     formatted = text.replace("\r\n", "\n").replace("\n", "\r\n")
