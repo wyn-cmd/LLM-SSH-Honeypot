@@ -300,6 +300,9 @@ def get_node_by_path(vfs_root, path):
 
 # simulate common linux commands locally in the vfs
 def simulate_command(command, session_state):
+    # Guard against missing or non-string input before trimming.
+    if not isinstance(command, str) or not command.strip():
+        return ""
     cmd_trimmed = command.strip()
     parts = cmd_trimmed.split()
     cmd_name = parts[0] if parts else ""
